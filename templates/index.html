@@ -1,22 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mathod</title>
+    <title>MATHod</title>
 </head>
 <body>
-    <!--organizar com aquele negocio, nav, menu, footer,...-->
 
-    <h1>MATHOD</h1> <!--podemos so adicionar a logo aq-->
+    <h1>MATHod</h1>
 
-    <h2>Bem-vindo à MATHod!</h2>
+    <h2>Olá, {{ session["nome"] }}!</h2>
 
-    <p>Organize seus estudos e aprenda com mais eficiência
-         através de métodos ativos de estudo.</p>
+    <p>Bem-vindo à sua plataforma de estudos.</p>
 
-    <a href="{{ url_for('usuario.cadastro') }}">
-    Criar conta </a>
+    <h3>Métodos de estudo</h3>
+
+    <p>Flashcards</p>
+    <p>Técnica Pomodoro - Em breve</p>
+    <p>Resolução de questões - Em breve</p>
+
+    <form action="{{ url_for('usuario.logout') }}" method="POST">
+
+        <button type="submit">Sair da conta</button>
+
+    </form>
+
 </body>
 </html>

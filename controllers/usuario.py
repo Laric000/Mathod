@@ -1,5 +1,5 @@
-from flask import Blueprint, render_template, request, redirect, url_for
-from werkzeug.security import generate_password_hash
+from flask import Blueprint, render_template, request, redirect, url_for, session
+from werkzeug.security import generate_password_hash, check_password_hash
 from models import db, Usuario
 from funcoes import validar_usuario
 
@@ -34,6 +34,32 @@ def cadastro():
                 db.session.add(novo_usuario)
                 db.session.commit()
 
-                return redirect(url_for("usuario.cadastro", sucesso=1))
+                return redirect(url_for("usuario.login", sucesso=1))
 
     return render_template("usuario/cadastro.html", erro=erro)
+
+@usuario_bp.route("/login", methods=["GET", "POST"])
+def login():
+
+    erro = None
+
+    if request.method == "POST":
+
+        email = request.form.get("email", "").strip().lower()
+        senha = request.form.get("senha", "")
+
+        usuario = Usuario.query.filter_by(email=email).first()
+
+        if usuario and check_password_hash(usuario.senha, senha):
+
+            session.clear()
+
+            session["id_usuario"] = usuario.id_usuario
+            session["nome"] = usuario.nome
+
+            return redirect(url_for("home.index"))
+
+        else:
+            erro = "E-mail ou senha incorretos."
+
+    return render_template("usuario/login.html", erro=erro)

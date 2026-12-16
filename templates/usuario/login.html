@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | MATHod</title>
+</head>
+<body>
+
+    <h1>MATHod</h1>
+
+    <h2>Entre na sua conta</h2>
+
+    {% if erro %}
+        <p style="color: red;">{{ erro }}</p>
+    {% endif %}
+
+    {% if request.args.get('sucesso') %}
+        <p style="color: green;">
+            Cadastro realizado com sucesso!
+        </p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>E-mail:</label><br>
+        <input type="email" name="email" required>
+
+        <br><br>
+
+        <label>Senha:</label><br>
+        <input type="password" name="senha" required>
+
+        <br><br>
+
+        <button type="submit">Entrar</button>
+
+    </form>
+
+    <p>
+        Não possui conta?
+        <a href="{{ url_for('usuario.cadastro') }}">
+            Cadastre-se
+        </a>
+    </p>
+
+</body>
+</html>
