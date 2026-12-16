@@ -40,7 +40,9 @@ def cadastro():
 
 @usuario_bp.route("/login", methods=["GET", "POST"])
 def login():
-
+    if "id_usuario" in session:
+        return redirect(url_for("home.index"))
+    
     erro = None
 
     if request.method == "POST":
@@ -54,6 +56,8 @@ def login():
 
             session.clear()
 
+            session.permanente = True #sera responsavel por deixar a sessao permanente
+
             session["id_usuario"] = usuario.id_usuario
             session["nome"] = usuario.nome
 
@@ -63,3 +67,9 @@ def login():
             erro = "E-mail ou senha incorretos."
 
     return render_template("usuario/login.html", erro=erro)
+
+@usuario_bp.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+
+    return redirect(url_for("usuario.login"))
