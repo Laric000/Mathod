@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meus baralhos</title>
+</head>
+<body>
+
+    <h1>MATHod</h1>
+
+    <a href="{{ url_for('home.index') }}">Início</a>
+
+    <h2>Meus baralhos</h2>
+
+    <p>Organize seus materiais de estudo.</p>
+
+    <a href="{{ url_for('baralho.criar') }}">
+        Novo baralho
+    </a>
+
+    <hr>
+
+    {% for baralho in baralhos %}
+
+        <h3>{{ baralho.titulo }}</h3>
+
+        <p>{{ baralho.descricao or "" }}</p>
+
+        <p>{{ baralho.flashcards | length }} flashcards</p>
+
+        <hr>
+
+    {% else %}
+
+        <p>Nenhum baralho cadastrado.</p>
+
+    {% endfor %}
+
+</body>
+</html>

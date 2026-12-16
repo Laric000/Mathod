@@ -17,3 +17,12 @@ def validar_usuario(nome, email, senha):
 
     return None
 
+def validar_baralho(titulo):
+    if not titulo.strip():
+        return "Infome o título do baralho"
+
+    if len(titulo) > 100:
+        return "O título do baralho deve ter até 100 caracteres."
+
+    return None
+

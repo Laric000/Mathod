@@ -14,8 +14,14 @@
 
     <h3>Métodos de estudo</h3>
 
-    <p>Flashcards</p>
+    <p>
+        <a href="{{ url_for('baralho.listar') }}">
+            Flashcards
+        </a>
+    </p>
+
     <p>Técnica Pomodoro - Em breve</p>
+    
     <p>Resolução de questões - Em breve</p>
 
     <form action="{{ url_for('usuario.logout') }}" method="POST">
