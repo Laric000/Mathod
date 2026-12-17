@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir flashcard | MATHod</title>
+</head>
+<body>
+
+    <h1>MATHod</h1>
+
+    <h2>Excluir flashcard</h2>
+
+    <p>Tem certeza de que deseja excluir este flashcard?</p>
+
+    <p>Pergunta: {{ flashcard.pergunta }}</p>
+
+    <p>Resposta: {{ flashcard.resposta }}</p>
+
+    <form method="POST">
+        <button type="submit">Confirmar exclusão</button>
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('flashcard.listar') }}">
+        Cancelar
+    </a>
+
+</body>
+</html>

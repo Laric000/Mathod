@@ -49,21 +49,27 @@
 
     <hr>
 
-    {% for flashcard in flashcards %}
 
-        <h3>{{ flashcard.pergunta }}</h3>
+{% for flashcard in flashcards %}
 
-        <p>Resposta: {{ flashcard.resposta }}</p>
+    <h3>{{ flashcard.pergunta }}</h3>
 
-        <p>Baralho: {{ flashcard.baralho.titulo }}</p>
+    <p>Resposta: {{ flashcard.resposta }}</p>
 
-        <hr>
+    <p>Baralho: {{ flashcard.baralho.titulo }}</p>
 
-    {% else %}
+    <a href="{{ url_for('flashcard.editar', id=flashcard.id_flashcard) }}">
+        Editar
+    </a>
 
-        <p>Nenhum flashcard encontrado.</p>
+    <a href="{{ url_for('flashcard.excluir', id=flashcard.id_flashcard) }}">
+        Excluir
+    </a>
 
-    {% endfor %}
+    <hr>
 
-</body>
-</html>
+{% else %}
+
+    <p>Nenhum flashcard encontrado.</p>
+
+{% endfor %}

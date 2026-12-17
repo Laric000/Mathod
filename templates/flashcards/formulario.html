@@ -1,14 +1,21 @@
+Agora, substitua o conteúdo do arquivo templates/flashcards/formulario.html pelo seguinte:
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Novo flashcard | MATHod</title>
+    <title>Flashcard | MATHod</title>
 </head>
 <body>
 
     <h1>MATHod</h1>
 
-    <h2>Novo flashcard</h2>
+    {% if flashcard %}
+        <h2>Editar flashcard</h2>
+    {% else %}
+        <h2>Novo flashcard</h2>
+    {% endif %}
 
     {% if erro %}
         <p style="color: red;">{{ erro }}</p>
@@ -26,8 +33,13 @@
 
                 {% for baralho in baralhos %}
 
-                    <option value="{{ baralho.id_baralho }}">
+                    <option value="{{ baralho.id_baralho }}"
+                        {% if flashcard and flashcard.id_baralho == baralho.id_baralho %}
+                            selected
+                        {% endif %}>
+
                         {{ baralho.titulo }}
+
                     </option>
 
                 {% endfor %}
@@ -37,16 +49,18 @@
             <br><br>
 
             <label>Pergunta:</label><br>
-            <textarea name="pergunta" required></textarea>
+
+            <textarea name="pergunta" required>{{ flashcard.pergunta if flashcard else "" }}</textarea>
 
             <br><br>
 
             <label>Resposta:</label><br>
-            <textarea name="resposta" required></textarea>
+
+            <textarea name="resposta" required>{{ flashcard.resposta if flashcard else "" }}</textarea>
 
             <br><br>
 
-            <button type="submit">Cadastrar flashcard</button>
+            <button type="submit">Salvar flashcard</button>
 
         </form>
 
