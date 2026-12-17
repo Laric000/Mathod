@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo flashcard | MATHod</title>
+</head>
+<body>
+
+    <h1>MATHod</h1>
+
+    <h2>Novo flashcard</h2>
+
+    {% if erro %}
+        <p style="color: red;">{{ erro }}</p>
+    {% endif %}
+
+    {% if baralhos %}
+
+        <form method="POST">
+
+            <label>Baralho:</label><br>
+
+            <select name="id_baralho" required>
+
+                <option value="">Selecione um baralho</option>
+
+                {% for baralho in baralhos %}
+
+                    <option value="{{ baralho.id_baralho }}">
+                        {{ baralho.titulo }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <label>Pergunta:</label><br>
+            <textarea name="pergunta" required></textarea>
+
+            <br><br>
+
+            <label>Resposta:</label><br>
+            <textarea name="resposta" required></textarea>
+
+            <br><br>
+
+            <button type="submit">Cadastrar flashcard</button>
+
+        </form>
+
+    {% else %}
+
+        <p>Você precisa criar um baralho primeiro.</p>
+
+        <a href="{{ url_for('baralho.criar') }}">
+            Criar baralho
+        </a>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('flashcard.listar') }}">Voltar</a>
+
+</body>
+</html>

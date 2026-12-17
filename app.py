@@ -6,6 +6,7 @@ from datetime import timedelta
 from controllers.home import home_bp
 from controllers.usuario import usuario_bp
 from controllers.baralho import baralho_bp
+from controllers.flashcard import flashcard_bp
 from models import db
 from sqlalchemy import event
 from sqlalchemy.engine import Engine
@@ -29,7 +30,7 @@ db.init_app(app)
 app.register_blueprint(home_bp)
 app.register_blueprint(usuario_bp)
 app.register_blueprint(baralho_bp)
-
+app.register_blueprint(flashcard_bp)
 with app.app_context():
     db.create_all()
 

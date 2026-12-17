@@ -26,3 +26,11 @@ def validar_baralho(titulo):
 
     return None
 
+def validar_flashcard(pergunta, resposta):
+    if not pergunta.strip():
+        return "Informe a pergunta."
+
+    if not resposta.strip():
+        return "Informe a resposta."
+
+    return None
