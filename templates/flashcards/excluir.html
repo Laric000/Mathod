@@ -1,4 +1,4 @@
-[21:57, 17/12/2026] Laríca 😜❤️: {% extends "base.html" %}
+{% extends "base.html" %}
 
 {% block titulo %}Excluir flashcard | MATHod{% endblock %}
 
@@ -24,84 +24,6 @@
 
     <p>
         <a href="{{ url_for('flashcard.listar') }}">Cancelar</a>
-    </p>
-
-</div>
-
-{% endblock %}
-[21:57, 17/12/2026] Laríca 😜❤️: templates/flashcards/estudar.html
-
-{% extends "base.html" %}
-
-{% block titulo %}Estudar | MATHod{% endblock %}
-
-{% block conteudo %}
-
-<div class="estudo">
-
-    <h2>{{ baralho.titulo }}</h2>
-
-    {% if total == 0 %}
-
-        <p>Este baralho ainda não possui flashcards.</p>
-
-        <a class="botao" href="{{ url_for('flashcard.criar') }}">
-            Criar flashcard
-        </a>
-
-    {% elif flashcard %}
-
-        <p>Cartão {{ pagina + 1 }} de {{ total }}</p>
-
-        <progress value="{{ pagina + 1 }}" max="{{ total }}"></progress>
-
-        <div class="card">
-
-            <h3>{{ flashcard.pergunta }}</h3>
-
-            <details>
-                <summary>Mostrar resposta</summary>
-                <p>{{ flashcard.resposta }}</p>
-            </details>
-
-        </div>
-
-        {% if pagina > 0 %}
-
-            <a class="botao" href="{{ url_for('flashcard.estudar', id=baralho.id_baralho, pagina=pagina-1) }}">
-                Anterior
-            </a>
-
-        {% endif %}
-
-        {% if pagina + 1 < total %}
-
-            <a class="botao" href="{{ url_for('flashcard.estudar', id=baralho.id_baralho, pagina=pagina+1) }}">
-                Próximo
-            </a>
-
-        {% else %}
-
-            <a class="botao" href="{{ url_for('flashcard.estudar', id=baralho.id_baralho, pagina=total) }}">
-                Finalizar
-            </a>
-
-        {% endif %}
-
-    {% else %}
-
-        <h2>Sessão finalizada!</h2>
-
-        <a class="botao" href="{{ url_for('flashcard.estudar', id=baralho.id_baralho) }}">
-            Estudar novamente
-        </a>
-
-    {% endif %}
-
-    <p>
-        <a href="{{ url_for('baralho.listar') }}">
-            Voltar aos baralhos
-        </a>
     </p>
 
 </div>
