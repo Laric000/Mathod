@@ -158,3 +158,38 @@ def excluir(id):
         "flashcards/excluir.html",
         flashcard=flashcard
     )
+
+@flashcard_bp.route("/baralhos/estudar/<int:id>")
+def estudar(id):
+
+    if "id_usuario" not in session:
+        return redirect(url_for("usuario.login"))
+
+    baralho = Baralho.query.filter_by(
+        id_baralho=id,
+        id_usuario=session["id_usuario"]
+    ).first_or_404()
+
+    flashcards = Flashcard.query.filter_by(
+        id_baralho=id
+    ).order_by(Flashcard.id_flashcard).all()
+
+    total = len(flashcards)
+
+    pagina = request.args.get("pagina", 0, type=int)
+
+    if pagina < 0:
+        pagina = 0
+
+    flashcard = None
+
+    if pagina < total:
+        flashcard = flashcards[pagina]
+
+    return render_template(
+        "flashcards/estudar.html",
+        baralho=baralho,
+        flashcard=flashcard,
+        pagina=pagina,
+        total=total
+    )

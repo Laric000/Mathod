@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Estudar | MATHod</title>
+</head>
+<body>
+
+    <h1>MATHod</h1>
+
+    <h2>{{ baralho.titulo }}</h2>
+
+    {% if total == 0 %}
+
+        <p>Este baralho ainda não possui flashcards.</p>
+
+        <a href="{{ url_for('flashcard.criar') }}">
+            Criar flashcard
+        </a>
+
+    {% elif flashcard %}
+
+        <p>Cartão {{ pagina + 1 }} de {{ total }}</p>
+
+        <hr>
+
+        <h3>Pergunta</h3>
+
+        <p>{{ flashcard.pergunta }}</p>
+
+        <details>
+            <summary>Mostrar resposta</summary>
+
+            <p>{{ flashcard.resposta }}</p>
+        </details>
+
+        <hr>
+
+        {% if pagina > 0 %}
+
+            <a href="{{ url_for('flashcard.estudar', id=baralho.id_baralho, pagina=pagina-1) }}">
+                Anterior
+            </a>
+
+        {% endif %}
+
+        {% if pagina + 1 < total %}
+
+            <a href="{{ url_for('flashcard.estudar', id=baralho.id_baralho, pagina=pagina+1) }}">
+                Próximo
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('flashcard.estudar', id=baralho.id_baralho, pagina=total) }}">
+                Finalizar
+            </a>
+
+        {% endif %}
+
+    {% else %}
+
+        <h2>Sessão finalizada!</h2>
+
+        <p>Você percorreu todos os flashcards deste baralho.</p>
+
+        <a href="{{ url_for('flashcard.estudar', id=baralho.id_baralho) }}">
+            Estudar novamente
+        </a>
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="{{ url_for('baralho.listar') }}">
+        Voltar aos baralhos
+    </a>
+
+</body>
+</html>
