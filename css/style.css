@@ -1,0 +1,135 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7f6;
+    color: #243d37;
+}
+
+header {
+    background-color: #214743;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+a {
+    color: #397c6d;
+}
+
+button, .botao {
+    background-color: #397c6d;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+button:hover, .botao:hover {
+    background-color: #214743;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    font: inherit;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #dddddd;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.cards .card {
+    flex: 1;
+    min-width: 220px;
+}
+
+.formulario {
+    max-width: 450px;
+    margin: 30px auto;
+}
+
+.erro {
+    color: #b22222;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+}
+
+.excluir {
+    color: #b22222;
+    margin-left: 10px;
+}
+
+.botao-excluir {
+    background-color: #b22222;
+}
+
+.estudo {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.estudo .card {
+    padding: 40px 25px;
+    margin-top: 20px;
+}
+
+details {
+    background-color: #edf3ef;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+summary {
+    cursor: pointer;
+    color: #397c6d;
+}
+
+progress {
+    width: 100%;
+    accent-color: #397c6d;
+}
