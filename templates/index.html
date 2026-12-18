@@ -1,34 +1,37 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>MATHod</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>MATHod</h1>
+{% block titulo %}Início | MATHod{% endblock %}
+
+{% block conteudo %}
 
     <h2>Olá, {{ session["nome"] }}!</h2>
 
-    <p>Bem-vindo à sua plataforma de estudos.</p>
+    <p>O que vamos estudar hoje?</p>
 
     <h3>Métodos de estudo</h3>
 
-    <p>
-        <a href="{{ url_for('baralho.listar') }}">
-            Flashcards
-        </a>
-    </p>
+    <div class="cards">
 
-    <p>Técnica Pomodoro - Em breve</p>
-    
-    <p>Resolução de questões - Em breve</p>
+        <div class="card">
+            <h3>Flashcards</h3>
 
-    <form action="{{ url_for('usuario.logout') }}" method="POST">
+            <p>Organize e revise seus conhecimentos matemáticos.</p>
 
-        <button type="submit">Sair da conta</button>
+            <a class="botao" href="{{ url_for('baralho.listar') }}">
+                Acessar
+            </a>
+        </div>
 
-    </form>
+        <div class="card">
+            <h3>Pomodoro</h3>
+            <p>Em breve</p>
+        </div>
 
-</body>
-</html>
+        <div class="card">
+            <h3>Resolução de questões</h3>
+            <p>Em breve</p>
+        </div>
+
+    </div>
+
+{% endblock %}

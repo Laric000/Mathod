@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}MATHod{% endblock %}</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>MATHod</h1>
+
+        {% if "id_usuario" in session %}
+
+            <nav>
+                <a href="{{ url_for('home.index') }}">Início</a>
+
+                <a href="{{ url_for('baralho.listar') }}">Baralhos</a>
+
+                <a href="{{ url_for('flashcard.listar') }}">Flashcards</a>
+            </nav>
+
+            <form action="{{ url_for('usuario.logout') }}" method="POST">
+                <button type="submit">Sair</button>
+            </form>
+
+        {% endif %}
+    </header>
+
+    <main>
+
+        {% block conteudo %}
+        {% endblock %}
+
+    </main>
+
+</body>
+</html>
