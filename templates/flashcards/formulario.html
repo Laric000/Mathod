@@ -1,15 +1,10 @@
-Agora, substitua o conteúdo do arquivo templates/flashcards/formulario.html pelo seguinte:
+{% extends "base.html" %}
 
+{% block titulo %}Flashcard | MATHod{% endblock %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Flashcard | MATHod</title>
-</head>
-<body>
+{% block conteudo %}
 
-    <h1>MATHod</h1>
+<div class="card formulario">
 
     {% if flashcard %}
         <h2>Editar flashcard</h2>
@@ -18,14 +13,14 @@ Agora, substitua o conteúdo do arquivo templates/flashcards/formulario.html pel
     {% endif %}
 
     {% if erro %}
-        <p style="color: red;">{{ erro }}</p>
+        <p class="erro">{{ erro }}</p>
     {% endif %}
 
     {% if baralhos %}
 
         <form method="POST">
 
-            <label>Baralho:</label><br>
+            <label>Baralho:</label>
 
             <select name="id_baralho" required>
 
@@ -37,28 +32,20 @@ Agora, substitua o conteúdo do arquivo templates/flashcards/formulario.html pel
                         {% if flashcard and flashcard.id_baralho == baralho.id_baralho %}
                             selected
                         {% endif %}>
-
                         {{ baralho.titulo }}
-
                     </option>
 
                 {% endfor %}
 
             </select>
 
-            <br><br>
+            <label>Pergunta:</label>
 
-            <label>Pergunta:</label><br>
+            <textarea name="pergunta" rows="3" required>{{ flashcard.pergunta if flashcard else "" }}</textarea>
 
-            <textarea name="pergunta" required>{{ flashcard.pergunta if flashcard else "" }}</textarea>
+            <label>Resposta:</label>
 
-            <br><br>
-
-            <label>Resposta:</label><br>
-
-            <textarea name="resposta" required>{{ flashcard.resposta if flashcard else "" }}</textarea>
-
-            <br><br>
+            <textarea name="resposta" rows="4" required>{{ flashcard.resposta if flashcard else "" }}</textarea>
 
             <button type="submit">Salvar flashcard</button>
 
@@ -68,15 +55,14 @@ Agora, substitua o conteúdo do arquivo templates/flashcards/formulario.html pel
 
         <p>Você precisa criar um baralho primeiro.</p>
 
-        <a href="{{ url_for('baralho.criar') }}">
-            Criar baralho
-        </a>
+        <a href="{{ url_for('baralho.criar') }}">Criar baralho</a>
 
     {% endif %}
 
-    <br>
+    <p>
+        <a href="{{ url_for('flashcard.listar') }}">Voltar</a>
+    </p>
 
-    <a href="{{ url_for('flashcard.listar') }}">Voltar</a>
+</div>
 
-</body>
-</html>
+{% endblock %}

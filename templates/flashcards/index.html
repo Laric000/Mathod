@@ -1,75 +1,70 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Flashcards | MATHod</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>MATHod</h1>
+{% block titulo %}Flashcards | MATHod{% endblock %}
 
-    <h2>Meus flashcards</h2>
+{% block conteudo %}
 
-    <a href="{{ url_for('baralho.listar') }}">
-        Meus baralhos
-    </a>
+<h2>Meus flashcards</h2>
 
-    <a href="{{ url_for('flashcard.criar') }}">
-        Novo flashcard
-    </a>
+<a class="botao" href="{{ url_for('flashcard.criar') }}">
+    + Novo flashcard
+</a>
 
-    <hr>
+<br><br>
 
-    <form method="GET">
+<form method="GET">
 
-        <label>Filtrar por baralho:</label>
+    <label>Filtrar por baralho:</label>
 
-        <select name="id_baralho">
+    <select name="id_baralho">
 
-            <option value="">Todos os baralhos</option>
+        <option value="">Todos os baralhos</option>
 
-            {% for baralho in baralhos %}
+        {% for baralho in baralhos %}
 
-                <option value="{{ baralho.id_baralho }}"
-                    {% if id_baralho == baralho.id_baralho %}
-                        selected
-                    {% endif %}>
+            <option value="{{ baralho.id_baralho }}"
+                {% if id_baralho == baralho.id_baralho %}
+                    selected
+                {% endif %}>
 
-                    {{ baralho.titulo }}
+                {{ baralho.titulo }}
 
-                </option>
+            </option>
 
-            {% endfor %}
+        {% endfor %}
 
-        </select>
+    </select>
 
-        <button type="submit">Filtrar</button>
+    <button type="submit">Filtrar</button>
 
-    </form>
+</form>
 
-    <hr>
-
+<br>
 
 {% for flashcard in flashcards %}
 
-    <h3>{{ flashcard.pergunta }}</h3>
+    <div class="card">
 
-    <p>Resposta: {{ flashcard.resposta }}</p>
+        <small>{{ flashcard.baralho.titulo }}</small>
 
-    <p>Baralho: {{ flashcard.baralho.titulo }}</p>
+        <h3>{{ flashcard.pergunta }}</h3>
 
-    <a href="{{ url_for('flashcard.editar', id=flashcard.id_flashcard) }}">
-        Editar
-    </a>
+        <p>{{ flashcard.resposta }}</p>
 
-    <a href="{{ url_for('flashcard.excluir', id=flashcard.id_flashcard) }}">
-        Excluir
-    </a>
+        <a class="botao" href="{{ url_for('flashcard.editar', id=flashcard.id_flashcard) }}">
+            Editar
+        </a>
 
-    <hr>
+        <a class="excluir" href="{{ url_for('flashcard.excluir', id=flashcard.id_flashcard) }}">
+            Excluir
+        </a>
+
+    </div>
 
 {% else %}
 
     <p>Nenhum flashcard encontrado.</p>
 
 {% endfor %}
+
+{% endblock %}
