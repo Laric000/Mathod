@@ -7,6 +7,16 @@ Nesta versão, foi desenvolvido o módulo de flashcards,
 permitindo que o estudante organize conteúdos em baralhos
 e revise seus conhecimentos matemáticos.
 
+## Integrantes
+
+- Aislanny Silva Fernandes
+- Larícia Braga Lopes
+- Thaís Gomes de Souza
+
+## Documentação
+
+[documentação do projeto (PDF)](docs/Documentacao_MATHod.pdf)
+
 ## Funcionalidades
 
 - Cadastro e login de usuários.
